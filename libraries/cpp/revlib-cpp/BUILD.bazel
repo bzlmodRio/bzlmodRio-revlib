@@ -30,6 +30,7 @@ cc_library(
             "//private/cpp/REVLib-driver:shared",
             "//private/cpp/RevLibBackendDriver:shared",
             "//private/cpp/RevLibWpiBackendDriver:shared",
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
         ],
     }),
 )
