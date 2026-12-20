@@ -56,6 +56,10 @@ def manual_cleanup(repo_dir):
     contents = contents.replace(
         "@bzlmodrio-revlib//libraries", "@bzlmodrio-revlib//private"
     )
+    contents = contents.replace(
+        "@bzlmodrio-allwpilib//libraries/cpp/mrclib:jni",
+        "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+    )
     with open(cleanup_file, "w") as f:
         f.write(contents)
 

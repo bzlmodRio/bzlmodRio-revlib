@@ -8,6 +8,10 @@ def __setup_bzlmodrio_revlib_java_dependencies(mctx):
         server_urls = ["https://maven.revrobotics.com"],
     )
 
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
+
 setup_bzlmodrio_revlib_java_dependencies = module_extension(
     __setup_bzlmodrio_revlib_java_dependencies,
 )

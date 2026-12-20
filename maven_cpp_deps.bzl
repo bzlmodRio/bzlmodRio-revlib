@@ -350,6 +350,10 @@ def __setup_bzlmodrio_revlib_cpp_dependencies(mctx):
         build_file = "@bzlmodrio-revlib//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel",
     )
 
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
+
 deps = module_extension(
     __setup_bzlmodrio_revlib_cpp_dependencies,
 )
