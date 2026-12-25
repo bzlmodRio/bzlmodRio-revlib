@@ -9,6 +9,7 @@ alias(
 cc_library(
     name = "shared_interface",
     srcs = select({
+        "@wpilib_toolchains//conditions:windows_arm64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsarm64//:shared_interface"],
         "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsx86-64//:shared_interface"],
     }),
     linkstatic = True,
@@ -22,6 +23,7 @@ filegroup(
     srcs = select({
         "@wpilib_toolchains//conditions:linux_x86_64": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxx86-64//:shared"],
         "@wpilib_toolchains//conditions:osx": ["@bazelrio_com_revrobotics_frc_revlib-driver_osxuniversal//:shared"],
+        "@wpilib_toolchains//conditions:windows_arm64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsarm64//:shared"],
         "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsx86-64//:shared"],
         "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxsystemcore//:shared"],
         "@wpilib_toolchains//constraints/is_trixie64:trixie64": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxarm64//:shared"],
@@ -49,6 +51,7 @@ cc_library(
     deps = ["@bazelrio_com_revrobotics_frc_revlib-driver_headers//:headers"] + select({
         "@wpilib_toolchains//conditions:linux_x86_64": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxx86-64static//:static_libs"],
         "@wpilib_toolchains//conditions:osx": ["@bazelrio_com_revrobotics_frc_revlib-driver_osxuniversalstatic//:static_libs"],
+        "@wpilib_toolchains//conditions:windows_arm64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsarm64static//:static_libs"],
         "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_revrobotics_frc_revlib-driver_windowsx86-64static//:static_libs"],
         "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxsystemcorestatic//:static_libs"],
         "@wpilib_toolchains//constraints/is_trixie64:trixie64": ["@bazelrio_com_revrobotics_frc_revlib-driver_linuxarm64static//:static_libs"],
