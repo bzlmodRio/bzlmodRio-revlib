@@ -65,7 +65,7 @@ public class Shooter extends SubsystemBase {
       m_encoderVelocitySim = deviceSim.getDouble("Velocity");
 
       LinearSystem<N1, N1, N1> plant =
-          Models.flywheelFromPhysicalConstants(kGearbox, kGearing, kInertia);
+          Models.angularVelocityFromPhysicalConstants(kGearbox, kInertia, kGearing);
       m_flywheelSim = new FlywheelSim(plant, kGearbox);
     }
   }
@@ -94,7 +94,7 @@ public class Shooter extends SubsystemBase {
 
   @Override
   public void simulationPeriodic() {
-    m_flywheelSim.setInput(m_motor.getThrottle() * RobotController.getInputVoltage());
+    m_flywheelSim.setInput(m_motor.getThrottle() * RobotController.getBatteryVoltage());
 
     m_flywheelSim.update(0.02);
     m_encoderVelocitySim.set(m_flywheelSim.getAngularVelocity());
