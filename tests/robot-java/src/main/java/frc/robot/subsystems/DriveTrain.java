@@ -155,8 +155,8 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void simulationPeriodic() {
     m_drivetrainSimulator.setInputs(
-        m_leftLeader.getThrottle() * RobotController.getInputVoltage(),
-        m_rightLeader.getThrottle() * RobotController.getInputVoltage());
+        m_leftLeader.getThrottle() * RobotController.getBatteryVoltage(),
+        m_rightLeader.getThrottle() * RobotController.getBatteryVoltage());
     m_drivetrainSimulator.update(0.02);
 
     m_leftEncoderPositionSim.set(m_drivetrainSimulator.getLeftPosition());

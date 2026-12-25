@@ -19,15 +19,38 @@ cc_library(
         "@bzlmodrio-revlib//private/cpp/REVLib-driver:shared",
         "@bzlmodrio-revlib//private/cpp/RevLibBackendDriver:shared",
         "@bzlmodrio-revlib//private/cpp/RevLibWpiBackendDriver:shared",
-    ],
+    ] +
+    # Binaries
+    select({
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": [
+        ],
+        "@wpilib_toolchains//constraints/is_trixie64:trixie64": [
+        ],
+        "//conditions:default": [
+            "//private/cpp/REVLib-simlibs:shared",
+        ],
+    }),
 )
 
 cc_library(
     name = "jni",
     visibility = ["//visibility:public"],
     deps = select({
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": [
+            "//private/cpp/REVLib-driver:shared",
+            "//private/cpp/RevLibBackendDriver:shared",
+            "//private/cpp/RevLibWpiBackendDriver:shared",
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        ],
+        "@wpilib_toolchains//constraints/is_trixie64:trixie64": [
+            "//private/cpp/REVLib-driver:shared",
+            "//private/cpp/RevLibBackendDriver:shared",
+            "//private/cpp/RevLibWpiBackendDriver:shared",
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        ],
         "//conditions:default": [
             "//private/cpp/REVLib-driver:shared",
+            "//private/cpp/REVLib-simlibs:shared",
             "//private/cpp/RevLibBackendDriver:shared",
             "//private/cpp/RevLibWpiBackendDriver:shared",
             "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",

@@ -12,7 +12,7 @@ import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.hal.SimDouble;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.simulation.ElevatorSim;
 import org.wpilib.simulation.SimDeviceSim;
 import org.wpilib.system.RobotController;
@@ -24,12 +24,12 @@ public class Elevator implements Subsystem {
   private static final double kD = 0.0;
 
   private static final double kElevatorGearing = 10.0;
-  private static final double kElevatorDrumRadius = Units.inchesToMeters(2);
+  private static final double kElevatorDrumRadius = UnitConversions.inchesToMeters(2);
   private static final double kCarriageMass = 4.0;
 
   private static final DCMotor kElevatorGearbox = DCMotor.getVex775Pro(4);
-  private static final double kMinElevatorHeight = Units.inchesToMeters(0);
-  private static final double kMaxElevatorHeight = Units.inchesToMeters(50);
+  private static final double kMinElevatorHeight = UnitConversions.inchesToMeters(0);
+  private static final double kMaxElevatorHeight = UnitConversions.inchesToMeters(50);
 
   private final SparkMax m_motor;
   private final RelativeEncoder m_encoder;
@@ -91,7 +91,7 @@ public class Elevator implements Subsystem {
 
   @Override
   public void simulationPeriodic() {
-    m_elevatorSim.setInput(m_motor.getThrottle() * RobotController.getInputVoltage());
+    m_elevatorSim.setInput(m_motor.getThrottle() * RobotController.getBatteryVoltage());
     m_elevatorSim.update(0.02);
     m_encoderPositionSim.set(m_elevatorSim.getPosition());
   }

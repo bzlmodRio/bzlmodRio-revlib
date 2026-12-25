@@ -9,7 +9,7 @@ def get_revlib_dependencies(
     use_local_allwpilib=False,
     use_local_opencv=False,
     use_local_ni=False,
-    allwpilib_version_override="2027.0.0-alpha-8.bcr1",
+    allwpilib_version_override="2027.1-1.0-beta",
     opencv_version_override="2027.4.13.0-4",
 ):
     SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
@@ -60,7 +60,25 @@ def get_revlib_dependencies(
         },
     )
 
+    # Unlike the other artifacts, the simlibs are only published as shared libraries
+    simlibs = group.get_cc_dependency("REVLib-simlibs")
+    simlibs.resources = [r for r in simlibs.resources if not r.endswith("static")]
+
     group.add_module_dependency(allwpilib_dependency)
+
+    # REVLibDriver dlopen's spark_flex_sim on desktop, so nothing links against it,
+    # but it must be available at runtime. It isn't published for the other platforms.
+    simlib_deps = {
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": [],
+        "@wpilib_toolchains//constraints/is_trixie64:trixie64": [],
+        "//conditions:default": ["REVLib-simlibs"],
+    }
+    jni_deps = [
+        "REVLib-driver",
+        "RevLibBackendDriver",
+        "RevLibWpiBackendDriver",
+        "mrclib-cpp",
+    ]
 
     group.add_cc_meta_dependency(
         "revlib-cpp",
@@ -74,14 +92,9 @@ def get_revlib_dependencies(
             "fields-cpp",
             "mrclib-cpp",
         ],
-        platform_deps={},
+        platform_deps=simlib_deps,
         jni_deps={
-            "//conditions:default": [
-                "REVLib-driver",
-                "RevLibBackendDriver",
-                "RevLibWpiBackendDriver",
-                "mrclib-cpp",
-            ]
+            platform: jni_deps + simlibs for platform, simlibs in simlib_deps.items()
         },
     )
 
